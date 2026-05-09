@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notely — Capture Your Investment Thesis</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0a0e14;
+    color: #e8e2d4;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 2rem;
+    border-bottom: 0.5px solid rgba(255,255,255,0.08);
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: #e8e2d4;
+  }
+
+  .badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    background: rgba(255,255,255,0.06);
+    border: 0.5px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 5px 14px;
+    color: #8a9bb5;
+    letter-spacing: 0.08em;
+  }
+
+  .hero {
+    padding: 5rem 2rem 3rem;
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: #5a8a6a;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(34px, 6vw, 58px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: #f0ebe0;
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: #7fb89a;
+  }
+
+  .sub {
+    font-size: 16px;
+    color: #6b7a8d;
+    max-width: 420px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+  }
+
+  .form-wrap {
+    display: flex;
+    gap: 10px;
+    max-width: 420px;
+    margin: 0 auto 1rem;
+  }
+
+  input[type="email"] {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(255,255,255,0.14);
+    border-radius: 8px;
+    padding: 13px 16px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    color: #e8e2d4;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input[type="email"]::placeholder { color: #3d4a58; }
+  input[type="email"]:focus { border-color: rgba(127,184,154,0.4); }
+
+  .btn {
+    background: #2a6e47;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 22px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #d4f0e0;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn:hover { background: #358055; }
+
+  .hint {
+    font-size: 12px;
+    color: #2e3a45;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 14px;
+    font-size: 13px;
+    color: #7fb89a;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.05);
+    border-top: 0.5px solid rgba(255,255,255,0.05);
+    border-bottom: 0.5px solid rgba(255,255,255,0.05);
+    margin: 3rem 0 0;
+  }
+
+  .feat {
+    background: #0a0e14;
+    padding: 2rem 1.75rem;
+  }
+
+  .feat-icon {
+    font-size: 20px;
+    color: #4a7a5e;
+    margin-bottom: 1rem;
+  }
+
+  .feat-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #c8c0b0;
+    margin-bottom: 0.5rem;
+  }
+
+  .feat-desc {
+    font-size: 13px;
+    color: #3d4e5e;
+    line-height: 1.65;
+  }
+
+  .mockup {
+    max-width: 520px;
+    margin: 3.5rem auto;
+    padding: 0 2rem;
+  }
+
+  .mock-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #2e3a45;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .card {
+    background: #111820;
+    border: 0.5px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 12px;
+  }
+
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .ticker {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: #7fb89a;
+    background: rgba(127,184,154,0.1);
+    border: 0.5px solid rgba(127,184,154,0.2);
+    border-radius: 6px;
+    padding: 3px 10px;
+  }
+
+  .tag-bull {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #7fb89a;
+    background: rgba(127,184,154,0.08);
+    border: 0.5px solid rgba(127,184,154,0.2);
+    border-radius: 6px;
+    padding: 3px 10px;
+  }
+
+  .tag-bear {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #e07a5f;
+    background: rgba(224,122,95,0.1);
+    border: 0.5px solid rgba(224,122,95,0.2);
+    border-radius: 6px;
+    padding: 3px 10px;
+  }
+
+  .card-text {
+    font-size: 14px;
+    color: #8a96a4;
+    line-height: 1.65;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-footer {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #2a3540;
+    display: flex;
+    gap: 12px;
+  }
+
+  .social-proof {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    border-top: 0.5px solid rgba(255,255,255,0.05);
+  }
+
+  .social-proof p {
+    font-size: 13px;
+    color: #2e3a45;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  footer {
+    padding: 2rem;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #1a2430;
+    letter-spacing: 0.08em;
+    border-top: 0.5px solid rgba(255,255,255,0.04);
+  }
+
+  @media (max-width: 520px) {
+    .form-wrap { flex-direction: column; }
+    .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="14" cy="14" r="13" stroke="#2a6e47" stroke-width="1"/>
+      <circle cx="14" cy="14" r="2" fill="#7fb89a"/>
+      <polygon points="14,4 16,14 14,12 12,14" fill="#7fb89a"/>
+      <polygon points="14,24 12,14 14,16 16,14" fill="#374a56"/>
+      <polygon points="4,14 14,12 12,14 14,16" fill="#374a56"/>
+      <polygon points="24,14 14,16 16,14 14,12" fill="#374a56"/>
+    </svg>
+    Notely
+  </div>
+  <span class="badge">EARLY ACCESS</span>
+</nav>
+
+<section class="hero">
+  <p class="eyebrow">For investors who think fast</p>
+  <h1>Your market thoughts,<br><em>structured instantly</em></h1>
+  <p class="sub">Capture a raw investment thesis in seconds — by voice or text. AI organizes it automatically. Build your personal track record over time.</p>
+
+  <div class="form-wrap">
+    <input type="email" id="email-input" placeholder="your@email.com" />
+    <button class="btn" onclick="handleSignup()">Get Early Access</button>
+  </div>
+  <div class="success-msg" id="success-msg">✓ You're on the list — we'll be in touch soon.</div>
+  <p class="hint">No spam · Unsubscribe anytime · Free early access</p>
+</section>
+
+<div class="features">
+  <div class="feat">
+    <div class="feat-icon"><i class="ti ti-bolt"></i></div>
+    <div class="feat-title">Capture in 10 seconds</div>
+    <div class="feat-desc">Home screen widget. Speak or type. No structure needed from you.</div>
+  </div>
+  <div class="feat">
+    <div class="feat-icon"><i class="ti ti-robot"></i></div>
+    <div class="feat-title">AI does the organizing</div>
+    <div class="feat-desc">Ticker, sentiment, time horizon, and thesis — structured in the background while you move on.</div>
+  </div>
+  <div class="feat">
+    <div class="feat-icon"><i class="ti ti-archive"></i></div>
+    <div class="feat-title">Searchable archive</div>
+    <div class="feat-desc">Filter by ticker, bullish/bearish, or date. Find everything you ever thought about $AAPL.</div>
+  </div>
+  <div class="feat">
+    <div class="feat-icon"><i class="ti ti-chart-line"></i></div>
+    <div class="feat-title">Were you right?</div>
+    <div class="feat-desc">Monthly reminders on old theses. Build your personal accuracy score over time.</div>
+  </div>
+</div>
+
+<section class="mockup">
+  <p class="mock-label">Example theses</p>
+
+  <div class="card">
+    <div class="card-meta">
+      <span class="ticker">$NVDA</span>
+      <span class="tag-bull">Bullish · Long-term</span>
+    </div>
+    <p class="card-text">AI data center demand shows no signs of slowing. Margins holding despite AMD competition. Expecting continued upside through Q3.</p>
+    <div class="card-footer">
+      <span>May 3, 2025</span>
+      <span>· Review in 28 days</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-meta">
+      <span class="ticker">$AAPL</span>
+      <span class="tag-bear">Bearish · Short-term</span>
+    </div>
+    <p class="card-text">iPhone sales in China appear weak ahead of Q2 earnings. Rate environment weighing on valuation. Staying on the sidelines.</p>
+    <div class="card-footer">
+      <span>Apr 28, 2025</span>
+      <span>· Review May 28</span>
+    </div>
+  </div>
+</section>
+
+<div class="social-proof">
+  <p>JOIN THE WAITLIST · BE FIRST WHEN WE LAUNCH</p>
+</div>
+
+<footer>© 2025 NOTELY · BUILT FOR INVESTORS</footer>
+
+<script>
+  function handleSignup() {
+    const email = document.getElementById('email-input').value.trim();
+    if (!email || !email.includes('@') || !email.includes('.')) {
+      document.getElementById('email-input').focus();
+      document.getElementById('email-input').style.borderColor = 'rgba(224,122,95,0.5)';
+      return;
+    }
+    document.querySelector('.form-wrap').style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+  }
+
+  document.getElementById('email-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') handleSignup();
+  });
+</script>
+
+</body>
+</html>
