@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+ 
   body {
     background: #0a0e14;
     color: #e8e2d4;
@@ -16,7 +16,7 @@
     font-weight: 300;
     min-height: 100vh;
   }
-
+ 
   nav {
     display: flex;
     align-items: center;
@@ -27,7 +27,7 @@
     margin: 0 auto;
     width: 100%;
   }
-
+ 
   .logo {
     display: flex;
     align-items: center;
@@ -36,7 +36,7 @@
     font-size: 20px;
     color: #e8e2d4;
   }
-
+ 
   .badge {
     font-family: 'DM Mono', monospace;
     font-size: 11px;
@@ -47,14 +47,14 @@
     color: #8a9bb5;
     letter-spacing: 0.08em;
   }
-
+ 
   .hero {
     padding: 5rem 2rem 3rem;
     text-align: center;
     max-width: 640px;
     margin: 0 auto;
   }
-
+ 
   .eyebrow {
     font-family: 'DM Mono', monospace;
     font-size: 11px;
@@ -63,7 +63,7 @@
     text-transform: uppercase;
     margin-bottom: 1.5rem;
   }
-
+ 
   h1 {
     font-family: 'DM Serif Display', serif;
     font-size: clamp(34px, 6vw, 58px);
@@ -73,12 +73,12 @@
     margin-bottom: 1rem;
     letter-spacing: -0.01em;
   }
-
+ 
   h1 em {
     font-style: italic;
     color: #7fb89a;
   }
-
+ 
   .sub {
     font-size: 16px;
     color: #6b7a8d;
@@ -86,14 +86,14 @@
     margin: 0 auto 3rem;
     line-height: 1.7;
   }
-
+ 
   .form-wrap {
     display: flex;
     gap: 10px;
     max-width: 420px;
     margin: 0 auto 1rem;
   }
-
+ 
   input[type="email"] {
     flex: 1;
     background: rgba(255,255,255,0.04);
@@ -106,10 +106,10 @@
     outline: none;
     transition: border-color 0.2s;
   }
-
+ 
   input[type="email"]::placeholder { color: #3d4a58; }
   input[type="email"]:focus { border-color: rgba(127,184,154,0.4); }
-
+ 
   .btn {
     background: #2a6e47;
     border: none;
@@ -123,15 +123,15 @@
     transition: background 0.2s;
     white-space: nowrap;
   }
-
+ 
   .btn:hover { background: #358055; }
-
+ 
   .hint {
     font-size: 12px;
     color: #2e3a45;
     font-family: 'DM Mono', monospace;
   }
-
+ 
   .success-msg {
     display: none;
     text-align: center;
@@ -140,7 +140,7 @@
     color: #7fb89a;
     font-family: 'DM Mono', monospace;
   }
-
+ 
   .features {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -150,37 +150,37 @@
     border-bottom: 0.5px solid rgba(255,255,255,0.05);
     margin: 3rem 0 0;
   }
-
+ 
   .feat {
     background: #0a0e14;
     padding: 2rem 1.75rem;
   }
-
+ 
   .feat-icon {
     font-size: 20px;
     color: #4a7a5e;
     margin-bottom: 1rem;
   }
-
+ 
   .feat-title {
     font-size: 14px;
     font-weight: 500;
     color: #c8c0b0;
     margin-bottom: 0.5rem;
   }
-
+ 
   .feat-desc {
     font-size: 13px;
     color: #3d4e5e;
     line-height: 1.65;
   }
-
+ 
   .mockup {
     max-width: 520px;
     margin: 3.5rem auto;
     padding: 0 2rem;
   }
-
+ 
   .mock-label {
     font-family: 'DM Mono', monospace;
     font-size: 11px;
@@ -189,7 +189,7 @@
     text-transform: uppercase;
     margin-bottom: 1.25rem;
   }
-
+ 
   .card {
     background: #111820;
     border: 0.5px solid rgba(255,255,255,0.08);
@@ -197,14 +197,14 @@
     padding: 1.5rem;
     margin-bottom: 12px;
   }
-
+ 
   .card-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 0.75rem;
   }
-
+ 
   .ticker {
     font-family: 'DM Mono', monospace;
     font-size: 12px;
@@ -215,7 +215,7 @@
     border-radius: 6px;
     padding: 3px 10px;
   }
-
+ 
   .tag-bull {
     font-family: 'DM Mono', monospace;
     font-size: 11px;
@@ -225,7 +225,7 @@
     border-radius: 6px;
     padding: 3px 10px;
   }
-
+ 
   .tag-bear {
     font-family: 'DM Mono', monospace;
     font-size: 11px;
@@ -235,14 +235,14 @@
     border-radius: 6px;
     padding: 3px 10px;
   }
-
+ 
   .card-text {
     font-size: 14px;
     color: #8a96a4;
     line-height: 1.65;
     margin-bottom: 0.75rem;
   }
-
+ 
   .card-footer {
     font-family: 'DM Mono', monospace;
     font-size: 11px;
@@ -250,20 +250,20 @@
     display: flex;
     gap: 12px;
   }
-
+ 
   .social-proof {
     text-align: center;
     padding: 2.5rem 2rem;
     border-top: 0.5px solid rgba(255,255,255,0.05);
   }
-
+ 
   .social-proof p {
     font-size: 13px;
     color: #2e3a45;
     font-family: 'DM Mono', monospace;
     letter-spacing: 0.05em;
   }
-
+ 
   footer {
     padding: 2rem;
     text-align: center;
@@ -273,7 +273,7 @@
     letter-spacing: 0.08em;
     border-top: 0.5px solid rgba(255,255,255,0.04);
   }
-
+ 
   @media (max-width: 520px) {
     .form-wrap { flex-direction: column; }
     .btn { width: 100%; }
@@ -281,7 +281,7 @@
 </style>
 </head>
 <body>
-
+ 
 <nav>
   <div class="logo">
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -296,20 +296,19 @@
   </div>
   <span class="badge">EARLY ACCESS</span>
 </nav>
-
+ 
 <section class="hero">
   <p class="eyebrow">For investors who think fast</p>
   <h1>Your market thoughts,<br><em>structured instantly</em></h1>
   <p class="sub">Capture a raw investment thesis in seconds — by voice or text. AI organizes it automatically. Build your personal track record over time.</p>
-
+ 
   <div class="form-wrap">
     <input type="email" id="email-input" placeholder="your@email.com" />
     <button class="btn" onclick="handleSignup()">Get Early Access</button>
   </div>
-  <div class="success-msg" id="success-msg">✓ You're on the list — we'll be in touch soon.</div>
   <p class="hint">No spam · Unsubscribe anytime · Free early access</p>
 </section>
-
+ 
 <div class="features">
   <div class="feat">
     <div class="feat-icon"><i class="ti ti-bolt"></i></div>
@@ -332,10 +331,10 @@
     <div class="feat-desc">Monthly reminders on old theses. Build your personal accuracy score over time.</div>
   </div>
 </div>
-
+ 
 <section class="mockup">
   <p class="mock-label">Example theses</p>
-
+ 
   <div class="card">
     <div class="card-meta">
       <span class="ticker">$NVDA</span>
@@ -347,7 +346,7 @@
       <span>· Review in 28 days</span>
     </div>
   </div>
-
+ 
   <div class="card">
     <div class="card-meta">
       <span class="ticker">$AAPL</span>
@@ -360,13 +359,13 @@
     </div>
   </div>
 </section>
-
+ 
 <div class="social-proof">
   <p>JOIN THE WAITLIST · BE FIRST WHEN WE LAUNCH</p>
 </div>
-
+ 
 <footer>© 2025 NOTELY · BUILT FOR INVESTORS</footer>
-
+ 
 <script>
   function handleSignup() {
     const email = document.getElementById('email-input').value.trim();
@@ -375,14 +374,14 @@
       document.getElementById('email-input').style.borderColor = 'rgba(224,122,95,0.5)';
       return;
     }
-    document.querySelector('.form-wrap').style.display = 'none';
-    document.getElementById('success-msg').style.display = 'block';
+    window.location.href = 'https://notely.beehiiv.com/subscribe?email=' + encodeURIComponent(email);
   }
-
+ 
   document.getElementById('email-input').addEventListener('keydown', function(e) {
     if (e.key === 'Enter') handleSignup();
   });
 </script>
-
+ 
 </body>
 </html>
+ S
